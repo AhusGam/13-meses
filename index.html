@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz 13avo Mes</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka+One&family=Pacifico&family=Dancing+Script:wght@700&family=Caveat:wght@700&family=Great+Vibes&display=swap');
+
+        /* --- VARIABLES GLOBALES --- */
+        :root {
+            --color-bg: #F5F2EB;
+            --color-lila: #B39DDB;
+            --color-fucsia: #FF1744;
+            --color-blanco: #FFFFFF;
+            --color-corazon: #FF3366;
+            --fuente-titulo: 'Fredoka One', cursive;
+            --fuente-botones: 'Pacifico', cursive;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--color-bg);
+            font-family: var(--fuente-titulo);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- CONTROL DE VISTAS (SPA) --- */
+        .screen-view {
+            display: none; /* Ocultas por defecto */
+            min-height: 100vh;
+            width: 100%;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2vh 2vw;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        .screen-view.active {
+            display: flex; /* Solo la vista activa se muestra */
+        }
+
+        /* ==========================================================================
+           ESTILOS: VISTA 1 - PÁGINA PRINCIPAL
+           ========================================================================== */
+        .header-title { width: 100%; text-align: center; margin-top: 15px; }
+        .header-title h1 {
+            color: var(--color-blanco);
+            font-size: clamp(1.8rem, 4vw, 3.5rem);
+            text-shadow: -3px -3px 0 #000, 3px -3px 0 #000, -3px 3px 0 #000, 3px 3px 0 #000, 4px 4px 0px rgba(0,0,0,0.2);
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        .canvas-center { position: relative; width: 100%; height: 38vmin; display: flex; justify-content: center; align-items: center; }
+        .corazon-svg { width: 100%; height: 100%; filter: drop-shadow(5px 5px 10px rgba(0,0,0,0.15)); }
+        .gif-centro { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); width: 13vmin; height: 13vmin; border-radius: 50%; object-fit: cover; }
+
+        .love-phrase { text-align: center; max-width: 85%; padding: 0 10px; font-family: var(--fuente-botones); color: var(--color-fucsia); font-size: clamp(1.1rem, 2.5vw, 1.8rem); line-height: 1.4; margin: 5px 0; }
+
+        .footer-buttons { width: 100%; display: flex; justify-content: center; gap: 2.5vw; flex-wrap: wrap; padding: 0 10px; margin-bottom: 7vh; }
+        .btn-action { background-color: var(--color-lila); color: var(--color-fucsia); font-family: var(--fuente-botones); font-size: clamp(1rem, 2vw, 1.3rem); padding: 10px 22px; border: 3px solid var(--color-fucsia); border-radius: 50px; cursor: pointer; box-shadow: 0px 5px 0px var(--color-fucsia); transition: all 0.2s ease; min-width: 180px; text-align: center; }
+        .btn-action:active { transform: translateY(5px); box-shadow: 0px 0px 0px var(--color-fucsia); }
+
+        /* Botón de Audio Global */
+        .btn-audio-fixed { position: fixed; bottom: 85px; right: 20px; background-color: var(--color-fucsia); color: var(--color-blanco); border: 3px solid #000; border-radius: 50%; width: 55px; height: 55px; font-size: 1.6rem; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 1000; box-shadow: 0px 4px 8px rgba(0,0,0,0.3); }
+        .pulsar { animation: pulsoMusica 1.2s infinite ease-in-out; }
+        @keyframes pulsoMusica { 0% { transform: scale(1); } 50% { transform: scale(1.1); box-shadow: 0px 0px 15px var(--color-fucsia); } 100% { transform: scale(1); } }
+
+        /* ==========================================================================
+           ESTILOS: VISTA 2 - MI MENSAJE (CARTA ESTILO CORREO)
+           ========================================================================== */
+        #vista-mi-mensaje { justify-content: center; background-color: #F5F2EB; }
+        .te-amo-esquina { position: absolute; top: 20px; left: 20px; color: #FF1744; font-family: 'Dancing Script', cursive; font-size: clamp(2rem, 5vw, 3.5rem); font-weight: bold; text-shadow: -2px -2px 0 #000, 2px -2px 0 #000, -2px 2px 0 #000, 2px 2px 0 #000; z-index: 50; }
+        .email-container { background: #FFFFFF; width: 100%; max-width: 650px; border: 2px solid #000; border-radius: 12px; box-shadow: 8px 8px 0px rgba(0,0,0,0.1); padding: 25px; z-index: 10; }
+        .email-header { border-bottom: 2px dashed #B39DDB; padding-bottom: 15px; margin-bottom: 20px; font-size: clamp(0.95rem, 2vw, 1.1rem); color: #333; line-height: 1.6; font-family: sans-serif;}
+        .email-content { font-family: 'Caveat', cursive; font-size: clamp(1.4rem, 3vw, 1.8rem); color: #222; line-height: 1.4; text-align: justify; white-space: pre-line; }
+        .email-signature { margin-top: 25px; display: flex; align-items: center; gap: 15px; font-family: 'Caveat', cursive; font-size: clamp(1.5rem, 3.2vw, 2rem); font-weight: bold; }
+        .gif-bailando { width: 60px; height: 60px; object-fit: contain; }
+        
+        .btn-volver-container { position: fixed; bottom: 20px; left: 20px; z-index: 100; }
+        .btn-volver-container-der { position: fixed; bottom: 20px; right: 20px; z-index: 100; }
+        .btn-volver { background-color: #B39DDB; color: #FF1744; font-family: 'Pacifico', cursive; font-size: 1.1rem; padding: 8px 25px; border: 3px solid #FF1744; border-radius: 50px; cursor: pointer; box-shadow: 0px 4px 0px #FF1744; }
+
+        /* ==========================================================================
+           ESTILOS: VISTA 3 - TU MENSAJE (PANEL INTERACTIVO)
+           ========================================================================== */
+        #vista-tu-mensaje { flex-direction: row; align-items: stretch; background-color: #F5F2EB; padding: 30px 20px; transition: background-color 0.3s; }
+        .col-izquierda { width: 25%; display: flex; flex-direction: column; justify-content: space-between; border-right: 2px dashed #B39DDB; padding-right: 15px; }
+        .col-centro { width: 50%; display: flex; flex-direction: column; align-items: center; padding: 0 20px; justify-content: center; }
+        .col-derecha { width: 25%; border-left: 2px dashed #B39DDB; padding-left: 15px; display: flex; flex-direction: column; gap: 10px; justify-content: center; align-items: center; }
+
+        .titulo-seccion { font-size: 1.1rem; color: #000; margin-bottom: 10px; text-align: center; border-bottom: 2px solid #000; padding-bottom: 5px; }
+        .historial-lista { flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; max-height: 65vh; padding-right: 5px; }
+        .item-nota { background: #FFFFFF; border: 2px solid #000; border-radius: 8px; padding: 10px; cursor: pointer; font-size: 0.85rem; font-family: sans-serif; }
+        
+        .btn-tema-container { position: relative; margin-top: 15px; }
+        .btn-tema { background: #B39DDB; border: 3px solid #000; font-family: 'Pacifico', cursive; padding: 8px; border-radius: 50px; cursor: pointer; color: #FF1744; display: flex; align-items: center; gap: 8px; width: 100%; justify-content: center; box-shadow: 0 4px 0 #000; }
+        .paleta-popup { display: none; position: absolute; bottom: 55px; left: 0; background: #FFF; border: 3px solid #000; border-radius: 12px; padding: 12px; width: 200px; z-index: 200; text-align: center; }
+        .circulo-colores { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+        .color-option { width: 35px; height: 35px; border-radius: 50%; border: 2px solid #000; cursor: pointer; margin: auto; }
+        .btn-aceptar-color { background: #FF1744; color: #FFF; border: 2px solid #000; padding: 4px 12px; border-radius: 20px; cursor: pointer; font-family: var(--fuente-titulo); font-size: 0.8rem; }
+
+        .textarea-gordo { width: 100%; height: 180px; border: 4px solid #000; border-radius: 15px; padding: 15px; font-family: sans-serif; font-size: 1rem; resize: none; background: #FFF; box-shadow: 4px 4px 0 #000; }
+        .form-group { width: 100%; margin-top: 10px; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .input-fino { width: 85%; border: 2px solid #000; border-radius: 8px; padding: 6px; font-family: sans-serif; text-align: center; }
+        .row-apodame { display: flex; align-items: center; justify-content: center; gap: 10px; width: 85%; margin-top: 10px; }
+        .row-apodame input { flex-grow: 1; border: 2px solid #000; border-radius: 8px; padding: 6px; font-family: sans-serif; }
+        
+        .btn-enviar-wa { background: #25D366; color: #FFF; font-family: 'Pacifico', cursive; font-size: 1.3rem; padding: 8px 30px; border: 3px solid #000; border-radius: 50px; margin-top: 20px; cursor: pointer; box-shadow: 0 5px 0 #000; }
+        .badge-word { background: #FFFFFF; border: 2px solid #000; border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; gap: 8px; font-family: sans-serif; font-size: 0.95rem; width: 100%; justify-content: center; box-shadow: 2px 2px 0 #000; animation: popBadge 0.3s forwards; }
+
+        /* MAXIMIZADO DE NOTAS (PANTALLA FUCSIA) */
+        .modal-maximizada { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #FF1744; z-index: 1000; justify-content: center; align-items: center; padding: 20px; }
+        .rectangulo-carta { background: #9C27B0; border: 6px solid #000; border-radius: 40px; width: 100%; max-width: 550px; padding: 30px; position: relative; box-shadow: 10px 10px 0px rgba(0,0,0,0.15); display: flex; flex-direction: column; gap: 15px; }
+        .label-beige { background: #F5F2EB; border: 2px solid #000; border-radius: 8px; padding: 6px 12px; font-family: sans-serif; font-size: 0.95rem; color: #000; width: fit-content; }
+        .contenido-carta-txt { background: #F5F2EB; border: 2px solid #000; border-radius: 12px; padding: 15px; font-family: sans-serif; font-size: 1.1rem; color: #000; min-height: 150px; white-space: pre-line; }
+        
+        .btn-cerrar-x { position: absolute; top: -20px; right: -20px; background: #FF4081; color: #FFF; border: 4px solid #9C27B0; border-radius: 50%; width: 45px; height: 45px; font-size: 1.3rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .btn-basura { position: absolute; bottom: -20px; left: -20px; background: #FF4081; border: 4px solid #9C27B0; border-radius: 50%; width: 50px; height: 50px; font-size: 1.4rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        
+        .confirm-box { display: none; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: #FFF; border: 4px solid #000; border-radius: 15px; padding: 20px; text-align: center; z-index: 1100; width: 85%; box-shadow: 0 5px 15px rgba(0,0,0,0.2); }
+        .confirm-buttons { display: flex; justify-content: center; gap: 15px; margin-top: 15px; }
+
+        /* --- ANIMACIONES Y EFECTOS --- */
+        .nota-flotante { position: fixed; pointer-events: none; z-index: 999; font-size: 1.3rem; animation: flotarNota 2s linear forwards; }
+        @keyframes flotarNota { 0% { transform: translate(0, 0) scale(0.6); opacity: 0; } 15% { opacity: 1; } 100% { transform: translate(var(--nx), -120px) scale(1.3) rotate(var(--rt)); opacity: 0; } }
+
+        .brillito { position: absolute; pointer-events: none; width: 10px; height: 10px; border-radius: 50%; z-index: 9999; animation: dispararBrillito 0.6s cubic-bezier(0.25, 1, 0.5, 1) forwards; }
+        @keyframes dispararBrillito { 0% { transform: translate(0, 0) scale(1); opacity: 1; } 100% { transform: translate(var(--x), var(--y)) scale(0); opacity: 0; } }
+
+        .palabra-ambiente { position: absolute; pointer-events: none; opacity: 0; z-index: 1; animation: aparecerDesaparecer 2.5s ease-in-out forwards; }
+        @keyframes aparecerDesaparecer { 0% { opacity: 0; transform: scale(0.7); } 30% { opacity: 0.8; } 70% { opacity: 0.8; } 100% { opacity: 0; transform: scale(1.1); } }
+
+        .brillito-ambiente { position: absolute; pointer-events: none; font-size: 1rem; z-index: 2; animation: destelloCorto 1.5s linear forwards; }
+        @keyframes destelloCorto { 0% { opacity: 0; transform: translateY(0) scale(0.5); } 50% { opacity: 1; } 100% { transform: translateY(-30px) scale(1.2); } }
+
+        @keyframes popBadge { from { transform: scale(0.5); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .badge-word-malo {
+    background: #FFFFFF;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    box-shadow: 2px 2px 0 #000;
+
+    animation: subirDesvanecer 5s forwards;
+}
+
+.badge-word-amor {
+    background: #FFFFFF;
+    border: 2px solid #000;
+    border-radius: 8px;
+    padding: 8px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    font-size: 0.95rem;
+    width: 100%;
+    box-shadow: 2px 2px 0 #000;
+    color: #FF1744;
+
+    animation: subirDesvanecer 5s forwards;
+}
+
+@keyframes subirDesvanecer {
+
+    0%{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    20%{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+    100%{
+        opacity:0;
+        transform:translateY(-80px);
+    }
+}
+
+        /* Responsividad en Móviles */
+        @media (max-width: 768px) {
+            #vista-tu-mensaje { flex-direction: column; overflow-y: auto; gap: 20px; }
+            .col-izquierda, .col-centro, .col-derecha { width: 100%; border: none; padding: 0; }
+            .historial-lista { max-height: 200px; }
+        }
+    .circulo-recorrido{
+    position:absolute;
+    width:60px;
+    height:60px;
+    border-radius:50%;
+    background:#FF1744;
+    border:4px solid #000;
+}
+
+#inicio{
+    background:#25D366;
+}
+
+#hilo{
+    position:absolute;
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:#FFD54F;
+    border:4px solid #000;
+
+    left:90px;
+    top:430px;
+
+    cursor:pointer;
+    z-index:999;
+}
+
+.carta-mes{
+    position:absolute;
+
+    width:90px;
+    min-height:45px;
+
+    background:#FFC1E3;
+
+    border:3px solid #9C27B0;
+
+    border-radius:12px;
+
+    padding:4px;
+
+    font-size:12px;
+
+    text-align:center;
+
+    display:none;
+
+    z-index:800;
+}
+    /* ========================= */
+/* NUEVO RECORRIDO TARJETAS */
+/* ========================= */
+
+#vista-recorrido{
+    background:#F5F2EB;
+    justify-content:center;
+    align-items:center;
+}
+
+.contenedor-meses{
+    width:100%;
+    max-width:1000px;
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(3,1fr);
+
+    gap:20px;
+
+    justify-items:center;
+
+    padding:60px 20px;
+}
+
+.tarjeta-final{
+    grid-column:2;
+}
+
+.tarjeta-mes{
+    width:220px;
+    height:180px;
+    perspective:1000px;
+    cursor:pointer;
+}
+
+.tarjeta-inner{
+    position:relative;
+    width:100%;
+    height:100%;
+    transition:transform .7s;
+    transform-style:preserve-3d;
+}
+
+.tarjeta-mes.volteada .tarjeta-inner{
+    transform:rotateY(180deg);
+}
+
+.cara{
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    border-radius:25px;
+
+    border:4px solid #9C27B0;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    text-align:center;
+
+    padding:18px;
+
+    backface-visibility:hidden;
+}
+
+.frente{
+    background:#FFD6E8;
+    color:#FF1744;
+
+    font-family:'Pacifico',cursive;
+    font-size:2rem;
+}
+
+.dorso{
+    background:#F5F2EB;
+    color:#222;
+
+    font-family:'Caveat',cursive;
+
+    font-size:1.3rem;
+
+    transform:rotateY(180deg);
+
+    overflow:auto;
+}
+
+@media(max-width:768px){
+
+    .contenedor-meses{
+        grid-template-columns:1fr;
+    }
+
+    .tarjeta-final{
+        grid-column:auto;
+    }
+
+    .tarjeta-mes{
+        width:90%;
+        max-width:320px;
+    }
+
+}
+    </style>
+</head>
+<body>
+
+    <audio id="cancion-fondo" src="cancionfondo.mp3" loop></audio>
+    <button class="btn-audio-fixed" id="btn-audio" title="Música">🎵</button>
+
+
+    <div id="vista-principal" class="screen-view active">
+        <header class="header-title">
+            <h1>Feliz 13avo Mes Juntos mi vida</h1>
+        </header>
+
+        <div class="canvas-center" id="zona-interactiva">
+            <svg class="corazon-svg" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M 50,35 C 50,15 20,15 20,40 C 20,60 40,75 50,85 C 60,75 80,60 80,40 C 80,15 50,15 50,35 Z" fill="var(--color-corazon)"/>
+                <line x1="5" y1="85" x2="95" y2="15" stroke="#333" stroke-width="3" stroke-linecap="round"/>
+                <polygon points="95,15 83,18 92,27" fill="#333"/>
+                <line x1="8" y1="82" x2="3" y2="73" stroke="#333" stroke-width="3"/>
+                <line x1="14" y1="76" x2="9" y2="67" stroke="#333" stroke-width="3"/>
+            </svg>
+            <img class="gif-centro" src="dudububuyei.gif" alt="Nuestro Gif">
+        </div>
+
+        <div class="love-phrase">
+            Sos la mejor personita que pudiera existir, verdaderamente de corazón, Te Amo Demasiado Yamila
+        </div>
+
+        <footer class="footer-buttons">
+            <button class="btn-action" id="nav-recorrido">Nuestro Recorrido</button>
+            <button class="btn-action" id="nav-mi-mensaje">Mi Mensaje</button>
+            <button class="btn-action" id="nav-tu-mensaje">Tu Mensaje</button>
+        </footer>
+    </div>
+
+
+    <div id="vista-mi-mensaje" class="screen-view">
+        <div class="te-amo-esquina">Te amo</div>
+        
+        <div class="email-container">
+            <div class="email-header">
+                <div><strong>De:</strong> Agustín Exequiel Vera</div>
+                <div><strong>Para:</strong> El amor de mi vida</div>
+                <div><strong>Asunto:</strong> Lo que siento por ti</div>
+                <div><strong>Fecha:</strong> <span id="fecha-carta-estatica"></span></div>
+            </div>
+            <div class="email-content">
+                Para ti, mi vida, Yamila Varga, nuevamente compartimos un mes más juntos, donde una vida monótona y rutinaria contigo se vuelve llena de colores y alegría. Cuando pienso en ti, mi corazón y mi mente se llenan de alegría, dejando caer gotas de lágrimas de felicidad. 
+                
+                Cada momento que paso contigo es un momento donde aprendo a ser mejor persona, solo para marcar una sonrisa o sacarte una risa de ese hermoso rostro. Cada momento contigo, ya sea entre cariños, mimos, bromas, abrazos, besos y caricias, son los mejores y más fuertes momentos que jamás sentí. 
+                
+                Literalmente llenas mi interior de una radiante energía que me motiva a buscar un gran futuro, el cual compartir contigo. ¡Muy feliz 13avo mes y a por muchos más, mi niña hermosa! Ti amu 💞
+            </div>
+            <div class="email-signature">
+                <span>Atte: tu papi</span>
+                <img class="gif-bailando" src="dudubailando.gif" alt="Dudu Bailando">
+            </div>
+        </div>
+
+        <div class="btn-volver-container-der">
+            <button class="btn-volver btn-back-to-main">Volver</button>
+        </div>
+    </div>
+
+
+    <div id="vista-tu-mensaje" class="screen-view">
+        
+        <div class="col-izquierda">
+            <div>
+                <div class="titulo-seccion">Historial de Notas</div>
+                <div class="historial-lista" id="historial-lista"></div>
+            </div>
+            <div class="btn-tema-container">
+                <button class="btn-tema" id="btn-abrir-tema">🎨 Tema</button>
+                <div class="paleta-popup" id="paleta-popup">
+                    <div class="circulo-colores">
+                        <div class="color-option" style="background: #F5F2EB;"></div>
+                        <div class="color-option" style="background: #E8F5E9;"></div>
+                        <div class="color-option" style="background: #E1F5FE;"></div>
+                        <div class="color-option" style="background: #FFFDE7;"></div>
+                        <div class="color-option" style="background: #FCE4EC;"></div>
+                        <div class="color-option" style="background: #F3E5F5;"></div>
+                    </div>
+                    <button class="btn-aceptar-color" id="btn-aceptar-color">Aceptar</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-centro">
+            <textarea class="textarea-gordo" id="txt-contenido" maxlength="2025" placeholder="Escribe tu mensaje aquí..."></textarea>
+            
+            <div class="form-group">
+                <label>Asunto:</label>
+                <input type="text" class="input-fino" id="txt-asunto" placeholder="Escribe el asunto">
+            </div>
+            
+            <div class="form-group">
+                <div style="
+                    font-family:sans-serif;
+                    font-size:1rem;
+                    color:#000;
+                    margin-bottom:4px;
+                ">
+                    ¿Para quién es?
+                </div>
+
+            </div>
+            
+            <div class="row-apodame">
+                <label>Apodame:</label>
+                <input type="text" id="txt-apodame" placeholder="Tu apodo lindo">
+            </div>
+
+            <button class="btn-enviar-wa" id="btn-enviar">Enviar por WhatsApp 🚀</button>
+        </div>
+
+        <div class="col-derecha" id="panel-detectores"></div>
+
+        <div class="btn-volver-container-der">
+            <button class="btn-volver btn-back-to-main">Volver</button>
+        </div>
+
+        <div class="modal-maximizada" id="modal-nota">
+            <div class="rectangulo-carta">
+                <button class="btn-cerrar-x" id="btn-cerrar-nota">X</button>
+                <button class="btn-basura" id="btn-borrar-nota">🗑️</button>
+                
+                <div class="label-beige" id="lbl-fecha-modal"></div>
+                <div class="label-beige" id="lbl-asunto-modal"></div>
+                <div class="label-beige" id="lbl-apodame-modal"></div>
+                <div class="contenido-carta-txt" id="lbl-contenido-modal"></div>
+
+                <div class="confirm-box" id="confirm-box">
+                    <p>¿Segura quieres eliminar esta nota?</p>
+                    <div class="confirm-buttons">
+                        <button class="btn-action" id="confirm-si" style="min-width:70px; padding:5px; background:#25D366; color:#FFF;">Sí</button>
+                        <button class="btn-action" id="confirm-no" style="min-width:70px; padding:5px; background:#FF1744; color:#FFF;">No</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+    </div>
+
+<div id="vista-recorrido" class="screen-view">
+
+    <div class="contenedor-meses">
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 1</div>
+                <div class="cara dorso">Empecé el instituto sin saber lo que descubriría.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 2</div>
+                <div class="cara dorso">Con cariño empecé a sentir un gran cariño que no sabía lo que era en realidad por una personita increíble.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 3</div>
+                <div class="cara dorso">Indagué en ese sentimiento y la calidez provocada y la energía que brindaba se desprendía.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 4</div>
+                <div class="cara dorso">Con dudas decidimos fortalecer nuestro vínculo, la calidez aumentó.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 5</div>
+                <div class="cara dorso">Sin saber afrontar sentimientos tan fuertes fui cometiendo errores que tarde entendí eran totalmente fuera del lugar.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 6</div>
+                <div class="cara dorso">Comencé a sentir un vínculo pleno y feliz con esa persona al descubrir una verdad: "Ella es perfecta a mis ojos y merece que lo dé todo por darle una sonrisa".</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 7</div>
+                <div class="cara dorso">Me hizo ver mis defectos de los cuales trato de cambiarlos o quitarlos para que nuestra convivencia y su bienestar sean plenos, siendo una mejor persona para ella.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 8</div>
+                <div class="cara dorso">En nuestra convivencia vimos nuestras diferencias y nuestras formas de ser. Aunque tenemos choques a veces, siempre podemos hallar una forma de seguir. Para mí eso es lo importante.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 9</div>
+                <div class="cara dorso">Hay veces que me estreso y me deprimo porque siento que ella merece lo mejor del mundo y yo aún no puedo dárselo, pero definitivamente encontraré la forma.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 10</div>
+                <div class="cara dorso">Cada que estoy cerca suyo, sus abrazos, besos y voz me hacen perder la compostura. Amo esa bendita risa y también sus momentos de enojo jeje.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 11</div>
+                <div class="cara dorso">Muchas veces la hice vivir momentos incómodos. Poco a poco entendí mejor mis emociones y cuánto significa para mí.</div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 12</div>
+                <div class="cara dorso">
+                    Con lágrimas en los ojos y un corazón caliente y enloquecido te digo la verdad... siento una sensación indescriptiblemente fuerte desde que estamos juntos.
+
+                    <br><br>
+
+                    ❤️ Nuestro hilo rojo sigue aquí, invisible para los ojos, pero imposible de romper.
+                </div>
+            </div>
+        </div>
+
+        <div class="tarjeta-mes tarjeta-final">
+            <div class="tarjeta-inner">
+                <div class="cara frente">Mes 13</div>
+                <div class="cara dorso">Te amo de verdad mi amor.</div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="btn-volver-container-der">
+        <button class="btn-volver" id="volverRecorrido">
+            Volver
+        </button>
+    </div>
+
+</div>
+</div>
+    <script>
+        // Sistema de Vistas SPA
+        const vistaPrincipal = document.getElementById('vista-principal');
+        const vistaMiMensaje = document.getElementById('vista-mi-mensaje');
+        const vistaTuMensaje = document.getElementById('vista-tu-mensaje');
+
+        document.getElementById('nav-mi-mensaje').addEventListener('click', () => {
+            cambiarVista(vistaMiMensaje);
+            document.getElementById('fecha-carta-estatica').innerText = new Date().toLocaleDateString('es-AR', { year: 'numeric', month: 'long', day: 'numeric' });
+        });
+        document.getElementById('nav-tu-mensaje').addEventListener('click', () => cambiarVista(vistaTuMensaje));
+        
+        document.querySelectorAll('.btn-back-to-main').forEach(btn => {
+            btn.addEventListener('click', () => cambiarVista(vistaPrincipal));
+        });
+
+        function cambiarVista(vistaDestino) {
+            document.querySelectorAll('.screen-view').forEach(v => v.classList.remove('active'));
+            vistaDestino.classList.add('active');
+        }
+
+        // --- GESTIÓN DE AUDIO & NOTAS FLOTANTES ---
+        const btnAudio = document.getElementById('btn-audio');
+        const audio = document.getElementById('cancion-fondo');
+        let audioIniciado = false;
+        let idIntervaloNotas = null;
+
+        function encenderAudio() {
+            if (!audioIniciado) {
+                audio.play().then(() => {
+                    audioIniciado = true;
+                    btnAudio.classList.add('pulsar');
+                    btnAudio.innerText = "🎶";
+                    activarNotasFlotantes();
+                }).catch(() => {});
+            }
+        }
+        document.body.addEventListener('click', encenderAudio, { once: false });
+
+        btnAudio.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (audio.paused) {
+                audio.play(); btnAudio.classList.add('pulsar'); btnAudio.innerText = "🎶"; activarNotasFlotantes();
+            } else {
+                audio.pause(); btnAudio.classList.remove('pulsar'); btnAudio.innerText = "🔇"; desactivarNotasFlotantes();
+            }
+        });
+
+        function activarNotasFlotantes() {
+            if (idIntervaloNotas) return;
+            idIntervaloNotas = setInterval(() => {
+                const nota = document.createElement('div'); nota.classList.add('nota-flotante');
+                const dim = btnAudio.getBoundingClientRect();
+                nota.style.left = `${dim.left + dim.width / 2 - 10}px`; nota.style.top = `${dim.top}px`;
+                nota.innerText = ['♪', '♫', '♬', '♩'][Math.floor(Math.random() * 4)];
+                nota.style.setProperty('--nx', `${(Math.random() * 50) - 25}px`);
+                nota.style.setProperty('--rt', `${(Math.random() * 80) - 40}deg`);
+                nota.style.color = ['#FF1744', '#B39DDB', '#FF3366', '#BA68C8'][Math.floor(Math.random() * 4)];
+                document.body.appendChild(nota);
+                nota.addEventListener('animationend', () => nota.remove());
+            }, 450);
+        }
+        function desactivarNotasFlotantes() { clearInterval(idIntervaloNotas); idIntervaloNotas = null; }
+
+        // --- CLICK PARTICLES (BRILLITOS) ---
+        document.body.addEventListener('click', (e) => {
+            if(!e.target.classList.contains('btn-action') && !e.target.classList.contains('btn-audio-fixed') && !e.target.classList.contains('btn-volver') && !e.target.classList.contains('btn-enviar-wa')) return;
+            for (let i = 0; i < 12; i++) {
+                const b = document.createElement('div'); b.className = 'brillito';
+                b.style.left = `${e.clientX}px`; b.style.top = `${e.clientY}px`;
+                const angulo = Math.random() * Math.PI * 2, dist = Math.random() * 60 + 40;
+                b.style.setProperty('--x', `${Math.cos(angulo) * dist}px`); b.style.setProperty('--y', `${Math.sin(angulo) * dist}px`);
+                b.style.backgroundColor = ['#FF1744', '#B39DDB', '#FFFFFF', '#FF3366'][Math.floor(Math.random() * 4)];
+                const t = Math.random() * 6 + 6; b.style.width = `${t}px`; b.style.height = `${t}px`;
+                document.body.appendChild(b); b.addEventListener('animationend', () => b.remove());
+            }
+        });
+
+        // --- EFECTOS DE FONDO EXCLUSIVOS DE MI MENSAJE ---
+        setInterval(() => {
+            if (!vistaMiMensaje.classList.contains('active')) return;
+            const p = document.createElement('div'); p.className = 'palabra-ambiente';
+            p.innerText = ['Te Amo', 'Te Quiero', 'Te Adoro', 'Te Deseo'][Math.floor(Math.random() * 4)];
+            p.style.left = Math.random() * 80 + 'vw'; p.style.top = Math.random() * 80 + 'vh';
+            p.style.fontFamily = ['Pacifico', 'Caveat', 'Great Vibes', 'Arial'][Math.floor(Math.random() * 4)] + ', cursive';
+            p.style.color = ['#FF1744', '#B39DDB', '#FF3366', '#BA68C8'][Math.floor(Math.random() * 4)];
+            p.style.fontSize = (Math.random() * 1.5 + 1.2) + 'rem';
+            document.body.appendChild(p); p.addEventListener('animationend', () => p.remove());
+        }, 500);
+
+        setInterval(() => {
+            if (!vistaMiMensaje.classList.contains('active')) return;
+            for(let i=0; i<4; i++) {
+                const b = document.createElement('div'); b.className = 'brillito-ambiente';
+                b.innerText = Math.random() > 0.5 ? '✨' : '⭐';
+                b.style.left = Math.random() * 100 + 'vw'; b.style.top = Math.random() * 100 + 'vh';
+                document.body.appendChild(b); b.addEventListener('animationend', () => b.remove());
+            }
+        }, 2500);
+
+        // ==========================================================================
+        // LÓGICA DEL MOTOR: "TU MENSAJE" (HISTORIAL TEXTO PURO SIN HTML2CANVAS)
+        // ==========================================================================
+        let notasGuardadas = JSON.parse(localStorage.getItem('notas_amor') || '[]');
+        let notaSeleccionadaIndex = null;
+        let colorFondoTuMensaje = "#F5F2EB";
+
+        const txtContenido = document.getElementById('txt-contenido');
+        const txtAsunto = document.getElementById('txt-asunto');
+
+        const txtApodame = document.getElementById('txt-apodame');
+        const btnEnviar = document.getElementById('btn-enviar');
+        const panelDetectores = document.getElementById('panel-detectores');
+        const historialLista = document.getElementById('historial-lista');
+
+        // Manejo de Colores (Tema)
+        const btnAbrirTema = document.getElementById('btn-abrir-tema');
+        const paletaPopup = document.getElementById('paleta-popup');
+        btnAbrirTema.addEventListener('click', (e) => { e.stopPropagation(); paletaPopup.style.display = paletaPopup.style.display === 'block' ? 'none' : 'block'; });
+        document.querySelectorAll('.color-option').forEach(opt => {
+            opt.addEventListener('click', () => { colorFondoTuMensaje = opt.style.backgroundColor; });
+        });
+        document.getElementById('btn-aceptar-color').addEventListener('click', () => { vistaTuMensaje.style.backgroundColor = colorFondoTuMensaje; paletaPopup.style.display = 'none'; });
+
+        // Detectores Lingüísticos
+        const malas = ['feo', 'malo', 'tonto', 'idiota', 'tarado', 'boludo', 'pelotudo', 'torpe', 'bobo'];
+        const buenas = ['te quiero', 'te amo', 'amor', 'mi amor', 'mi vida', 'mi corazon', 'mi rey', 'mi principe', 'mi niño', 'mi sol'];
+        let palabrasMalasDetectadas = new Set();
+        let mensajeAmorMostrado = false;
+        txtContenido.addEventListener('input', () => {
+
+    const bruto = txtContenido.value.toLowerCase();
+
+    malas.forEach(p => {
+
+        if (
+            bruto.includes(p) &&
+            !palabrasMalasDetectadas.has(p)
+        ) {
+
+            palabrasMalasDetectadas.add(p);
+
+            const b = document.createElement('div');
+
+            b.className = 'badge-word-malo';
+
+            b.innerHTML = p + ' 💔';
+
+            panelDetectores.appendChild(b);
+
+            setTimeout(() => {
+                b.remove();
+            }, 5000);
+        }
+    });
+
+    const encontroBuena = buenas.some(p =>
+        bruto.includes(p)
+    );
+
+    if (
+        encontroBuena &&
+        !mensajeAmorMostrado
+    ) {
+
+        mensajeAmorMostrado = true;
+
+        const b = document.createElement('div');
+
+        b.className = 'badge-word-amor';
+
+        b.innerHTML = 'Te amo mi reina 💘';
+
+        panelDetectores.appendChild(b);
+
+        setTimeout(() => {
+            b.remove();
+        }, 5000);
+    }
+});
+
+        function renderHistorial() {
+            historialLista.innerHTML = '';
+            notasGuardadas.forEach((nota, index) => {
+                const card = document.createElement('div'); card.className = 'item-nota';
+                card.innerHTML = `<div><strong>📅</strong> ${nota.fecha}</div><div><strong>✏️</strong> ${nota.asunto}</div>`;
+                card.addEventListener('click', () => maximizarNota(index));
+                historialLista.appendChild(card);
+            });
+        }
+
+        const modalNota = document.getElementById('modal-nota');
+        const confirmBox = document.getElementById('confirm-box');
+
+        function maximizarNota(index) {
+            notaSeleccionadaIndex = index; const n = notasGuardadas[index];
+            document.getElementById('lbl-fecha-modal').innerText = "Fecha: " + n.fecha;
+            document.getElementById('lbl-asunto-modal').innerText = "Asunto: " + n.asunto;
+            document.getElementById('lbl-apodame-modal').innerText = "Apodo: " + n.apodame;
+            document.getElementById('lbl-contenido-modal').innerText = n.contenido;
+            confirmBox.style.display = 'none'; modalNota.style.display = 'flex';
+        }
+
+        document.getElementById('btn-cerrar-nota').addEventListener('click', () => { modalNota.style.display = 'none'; });
+        document.getElementById('btn-borrar-nota').addEventListener('click', () => { confirmBox.style.display = 'block'; });
+        document.getElementById('confirm-no').addEventListener('click', () => { confirmBox.style.display = 'none'; });
+        document.getElementById('confirm-si').addEventListener('click', () => {
+            if (notaSeleccionadaIndex !== null) {
+                notasGuardadas.splice(notaSeleccionadaIndex, 1);
+                localStorage.setItem('notas_amor', JSON.stringify(notasGuardadas));
+                renderHistorial(); modalNota.style.display = 'none';
+            }
+        });
+
+        // Enviar por WA Puro Texto Estructurado
+        btnEnviar.addEventListener('click', () => {
+            const contenido = txtContenido.value.trim();
+            const asunto = txtAsunto.value.trim();
+            const apodame = txtApodame.value.trim();
+
+            if(!contenido || !asunto) {
+                alert("Completa el contenido, asunto y destinatario antes de enviar.");
+                return;
+            }
+
+            const ahora = new Date();
+            const fechaString = ahora.toLocaleDateString('es-AR') + ' ' + ahora.toLocaleTimeString('es-AR', {hour: '2-digit', minute:'2-digit'});
+
+            const nuevaNota = { fecha: fechaString, asunto: asunto, apodame: apodame, contenido: contenido };
+            notasGuardadas.unshift(nuevaNota);
+            localStorage.setItem('notas_amor', JSON.stringify(notasGuardadas));
+            renderHistorial();
+
+            // Mensaje formateado nativamente para viajar limpio a WhatsApp
+            const textoWhatsApp = `💞 *NUEVA NOTA GENERADA* 💞\n\n*Fecha:* ${fechaString}\n*De:* ${apodame || 'Tu amor'}\n*Asunto:* ${asunto}\n\n-----------------------------\n${contenido}\n-----------------------------`;
+
+            txtContenido.value = '';
+txtAsunto.value = '';
+txtApodame.value = '';
+
+panelDetectores.innerHTML = '';
+
+palabrasMalasDetectadas.clear();
+mensajeAmorMostrado = false;
+
+            alert("Tu nota fue preparada. Ahora podrás enviarla por WhatsApp 💘");
+
+const urlWA =
+`https://wa.me/543777399382?text=${encodeURIComponent(textoWhatsApp)}`;
+
+window.location.href = urlWA;
+
+});
+        renderHistorial();
+    const vistaRecorrido =
+document.getElementById("vista-recorrido");
+
+document
+.getElementById("nav-recorrido")
+.addEventListener("click",()=>{
+
+    cambiarVista(vistaRecorrido);
+
+});
+
+document
+.getElementById("volverRecorrido")
+.addEventListener("click",()=>{
+
+    cambiarVista(vistaPrincipal);
+
+});
+
+
+
+function verificarNodo(){
+
+    const objetivo =
+    document.getElementById(
+        "p"+actual
+    );
+
+    if(!objetivo)return;
+
+    const a =
+    hilo.getBoundingClientRect();
+
+    const b =
+    objetivo.getBoundingClientRect();
+
+    const centroHiloX =
+a.left + a.width/2;
+
+const centroHiloY =
+a.top + a.height/2;
+
+const centroNodoX =
+b.left + b.width/2;
+
+const centroNodoY =
+b.top + b.height/2;
+
+const distancia =
+Math.hypot(
+    centroHiloX-centroNodoX,
+    centroHiloY-centroNodoY
+);
+
+const toca = distancia < 18;
+
+    if(!toca)return;
+
+    document
+    .getElementById(
+        "c"+actual
+    )
+    .style.display="block";
+
+    dibujarLinea(
+        actual
+    );
+
+    actual++;
+
+}
+
+function dibujarLinea(n){
+
+    const anterior =
+    n===1
+    ?
+    document.getElementById("inicio")
+    :
+    document.getElementById(
+        "p"+(n-1)
+    );
+
+    const actualNodo =
+    document.getElementById(
+        "p"+n
+    );
+
+    const x1 =
+    parseInt(anterior.style.left)+30;
+
+    const y1 =
+    parseInt(anterior.style.top)+30;
+
+    const x2 =
+    parseInt(actualNodo.style.left)+30;
+
+    const y2 =
+    parseInt(actualNodo.style.top)+30;
+
+    const linea =
+    document.createElementNS(
+        "http://www.w3.org/2000/svg",
+        "line"
+    );
+
+    linea.setAttribute("x1",x1);
+    linea.setAttribute("y1",y1);
+
+    linea.setAttribute("x2",x2);
+    linea.setAttribute("y2",y2);
+
+    linea.setAttribute(
+        "stroke",
+        "#FF1744"
+    );
+
+    linea.setAttribute(
+        "stroke-width",
+        "8"
+    );
+
+    svg.appendChild(linea);
+
+}
+    document
+
+    document
+.querySelectorAll(".tarjeta-mes")
+.forEach(tarjeta=>{
+
+    tarjeta.addEventListener(
+        "click",
+        ()=>{
+
+            tarjeta.classList.toggle(
+                "volteada"
+            );
+
+        }
+    );
+
+});
+    </script>
+
+</body>
+</html>
